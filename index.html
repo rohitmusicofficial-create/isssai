@@ -84,7 +84,7 @@ a{color:inherit}
   <a class="logo" href="#top" aria-label="Isssai home"><img class="w" src="word_w.png" alt="Isssai"><img class="n" src="word_n.png" alt=""></a>
   <div class="seg" role="tablist" aria-label="View"><button role="tab" id="tA" aria-selected="true">Artists</button><button role="tab" id="tB" aria-selected="false">Brands</button></div>
   <span class="sp"></span>
-  <span class="links la"><a class="l" href="#why">About</a><a class="l" href="#path">The path</a><a class="l" href="#deal">The deal</a><a class="l" href="#faq">FAQ</a></span>
+  <span class="links la"><a class="l" href="#why">About</a><a class="l" href="#school">School</a><a class="l" href="#path">The path</a><a class="l" href="#deal">The deal</a><a class="l" href="#faq">FAQ</a></span>
   <span class="links lb" hidden><a class="l" href="#bwhy">Why Isssai</a><a class="l" href="#offer">Offerings</a><a class="l" href="#terms">Terms</a><a class="l" href="#talent">Talent</a><a class="l" href="#bfaq">FAQ</a></span>
   <a class="btn" id="navCta" href="#apply">Apply</a>
 </nav>
@@ -128,7 +128,7 @@ a{color:inherit}
   <div><span class="cap rv" style="display:block;margin-bottom:26px">About Isssai</span><h2 class="rv">An accelerator for musicians. Not a label.</h2></div>
   <div class="txt rv">
     <p>Anyone can release a song. Few get heard. Fewer get paid.</p>
-    <p>Isssai gives artists what founders get: selection, a sprint of building, a stage, and doors that open.</p>
+    <p>Isssai gives artists what founders get: a free school, a stage, a sprint of building, and doors that open.</p>
   </div>
 </div></section>
 
@@ -167,6 +167,67 @@ a{color:inherit}
 </section>
 
 <style>
+.school .top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,6vw,110px);align-items:end}
+.school h2{font-size:clamp(40px,6.4vw,104px)}
+.school .top p{font-size:16px;border-top:1px solid var(--lineD);padding-top:24px}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(48px,6vw,90px);border-top:1px solid var(--k)}
+.tools>div{padding:26px 26px 6px 0;margin-right:26px;border-right:1px solid var(--lineD)}
+.tools>div:last-child{border:0;margin:0}
+.tools h3{font-size:20px;line-height:1.1;margin:16px 0 10px}
+.tools p{color:#55554f;font-size:14px;margin:0}
+.tuner{display:block;width:100%;max-width:220px;height:auto;margin:6px 0 4px}
+.tuner .ndl{transform-origin:110px 104px;animation:sway 3.2s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-24deg)}35%{transform:rotate(9deg)}55%{transform:rotate(-4deg)}75%{transform:rotate(1deg)}}
+@media(prefers-reduced-motion:reduce){.tuner .ndl{animation:none}}
+.soon{display:inline-block;margin-top:clamp(28px,3vw,40px);color:var(--g)}
+@media(max-width:980px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.tools>div:nth-child(2){border:0;margin:0}}
+@media(max-width:600px){.school .top,.orig .top{grid-template-columns:minmax(0,1fr)}.tools{grid-template-columns:minmax(0,1fr)}.tools>div{border-right:0;border-bottom:1px solid var(--lineD);margin:0;padding:22px 0}.tools>div:last-child{border:0}}
+.orig .top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,6vw,110px);align-items:end}
+.orig h2{font-size:clamp(40px,6.4vw,104px)}
+.orig .top p{font-size:16px;color:#c9c9c4;border-top:1px solid var(--line);padding-top:24px}
+.ladder{list-style:none;margin:clamp(48px,6vw,90px) 0 0;padding:0;border-top:1px solid var(--w)}
+.ladder li{display:grid;grid-template-columns:70px minmax(0,1.1fr) minmax(0,1.4fr) auto;gap:20px;align-items:baseline;padding:clamp(18px,2.4vw,30px) 0;border-bottom:1px solid var(--line)}
+.ladder b{font-weight:850;font-stretch:108%;text-transform:uppercase;font-size:clamp(26px,3.6vw,56px);line-height:1;letter-spacing:-.01em}
+.ladder p{margin:0;color:#c9c9c4;font-size:15px}
+.ladder .cap{color:var(--g)}
+.proof{margin-top:clamp(30px,4vw,52px);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.proof strong{font-weight:850;font-stretch:108%;font-size:clamp(40px,5vw,80px);line-height:1}
+.proof span{color:#c9c9c4;font-size:15px;max-width:42ch}
+@media(max-width:700px){.ladder li{grid-template-columns:44px minmax(0,1fr);row-gap:6px}.ladder li p,.ladder li .lv{grid-column:2}}
+</style>
+<section class="school band light" id="school"><div class="wrap">
+  <div class="top">
+    <div><span class="cap rv" style="display:block;margin-bottom:26px">Isssai School &middot; Free</span><h2 class="rv">Learn free. Practise with AI.</h2></div>
+    <p class="rv">Every artist starts here. No application, no fee. Courses, a method, and tools that listen back.</p>
+  </div>
+  <div class="tools">
+    <div class="rv">
+      <svg class="tuner" viewBox="0 0 220 118" aria-hidden="true"><path d="M20 104 A90 90 0 0 1 200 104" fill="none" stroke="currentColor" stroke-opacity=".25"/>
+      <g stroke="currentColor" stroke-opacity=".5"><line x1="110" y1="14" x2="110" y2="28" stroke-opacity="1" stroke-width="2"/><line x1="46" y1="40" x2="54" y2="48"/><line x1="174" y1="40" x2="166" y2="48"/><line x1="20" y1="104" x2="32" y2="104"/><line x1="200" y1="104" x2="188" y2="104"/></g>
+      <g class="ndl"><line x1="110" y1="104" x2="110" y2="30" stroke="currentColor" stroke-width="2"/></g><circle cx="110" cy="104" r="5" fill="currentColor"/>
+      <text x="110" y="78" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor" font-family="Archivo,sans-serif">GA</text></svg>
+      <span class="cap">01</span><h3>Sangati meter</h3><p>Upload any song. AI maps every sangati, then shows you, like a tuner, where your notes drift.</p></div>
+    <div class="rv"><span class="cap">02</span><h3>AI music tutor</h3><p>Ask anything, any hour. Lessons shaped to your voice and your goals.</p></div>
+    <div class="rv"><span class="cap">03</span><h3>Lyric ideator</h3><p>Find the line you're stuck on, in your language.</p></div>
+    <div class="rv"><span class="cap">04</span><h3>Courses and method</h3><p>A clear way from practice to release, built by working musicians.</p></div>
+  </div>
+  <span class="cap soon rv">Opening in stages. Leave your email below for early access.</span>
+</div></section>
+
+<section class="orig band navy" id="originals"><div class="wrap">
+  <div class="top">
+    <div><span class="cap rv" style="display:block;margin-bottom:26px;color:#7fa3b5">Isssai Originals</span><h2 class="rv">The shows are the stage.</h2></div>
+    <p class="rv">Our own formats, from the feed to the studio. Enter at any level. Rise on what listeners do.</p>
+  </div>
+  <ul class="ladder">
+    <li class="rv"><span class="cap">01</span><b>Reels</b><p>Reinterpretations built for the feed.</p><span class="cap lv">Discovery</span></li>
+    <li class="rv"><span class="cap">02</span><b>Sessions</b><p>Live takes, stripped back.</p><span class="cap lv">Following</span></li>
+    <li class="rv"><span class="cap">03</span><b>Studio</b><p>Our flagship show for artists who are ready.</p><span class="cap lv">Premium</span></li>
+    <li class="rv"><span class="cap">04</span><b>Isssai Live</b><p>One night in front of the people who hire.</p><span class="cap lv">Stage</span></li>
+  </ul>
+  <div class="proof rv"><strong>998K</strong><span>views on one Isssai Originals reel. Organic, no ad spend.</span></div>
+</div></section>
+<style>
 .tun{height:600vh;position:relative}
 .tun .stick{position:sticky;top:0;height:100svh;overflow:hidden}
 .staff2{position:absolute;inset:0;width:100%;height:100%}.staff2 path{fill:none;stroke:rgba(245,245,242,.16);stroke-width:1;transition:stroke .5s}.staff2 path.on{stroke:rgba(245,245,242,.95);stroke-width:1.5}
@@ -174,7 +235,7 @@ a{color:inherit}
 .st{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 max(5vw,18px);opacity:0;transition:opacity .6s ease}
 .st.on{opacity:1}
 .st .num{display:block;margin-bottom:22px;color:var(--g)}
-.st h3{font-size:clamp(60px,13vw,220px)}
+.st h3{font-size:clamp(40px,11vw,200px)}
 .st p{margin:26px auto 0;color:#c9c9c4;max-width:40ch;font-size:16px}
 .st>div{position:relative;z-index:2}.st p,.st .num{text-shadow:0 0 14px #0a0a0b,0 0 28px #0a0a0b}
 .tbar{position:absolute;bottom:clamp(26px,5vh,48px);left:max(5vw,18px);right:max(5vw,18px);display:grid;grid-template-columns:repeat(5,1fr);gap:10px;z-index:3}
@@ -369,13 +430,13 @@ function moveTracks(){const r=spin.getBoundingClientRect();const p=(innerHeight-
 (function loop(){if(!reduce)drift+=.35;moveTracks();requestAnimationFrame(loop)})();
 
 // tunnel
-const stages=[['01','Make','Free formats and tools. Anyone can start.'],['02','Prove','Open challenges. Listeners decide who moves on.'],['03','Cohort','Four weeks. In person. Residential. Built like a company.'],['04','Stage','Isssai Live. One night in front of the people who hire.'],['05','Rooms','Ads, series, film. Paid work, and a network for life.']];
+const stages=[['01','School','Free courses, a method, and AI tools to practise. Anyone can start.'],['02','Originals','Our own shows, from reels to the studio. Listeners decide who rises.'],['03','Incubate','Mentors and release support for the artists who connect.'],['04','Accelerate','Four weeks. In person. Residential. Built like a company.'],['05','Network','Isssai Live, paid work in ads, series and film, alumni, and funding.']];
 document.getElementById('stages').innerHTML=stages.map(s=>`<div class="st"><div><span class="num cap">${s[0]} / 05</span><h3>${s[1]}</h3><p>${s[2]}</p></div></div>`).join('');
 const sts=[...document.querySelectorAll('.st')],tb=[...document.querySelectorAll('#tbar span')];
 const tun=document.getElementById('path');
 
 // faq
-const faqs=[['Who can apply?','Independent singers, songwriters, producers, composers and bands. Any language, any genre.'],['Does it cost anything?','No. Applying is free.'],['Do you take my songs or royalties?','Never. You keep 100% of your music and your royalties.'],['How does Isssai make money?','A commission on the work we bring you. Same terms for every artist.'],['What is the cohort?','Four weeks, in person and residential, with a small group of artists. It ends on stage at Isssai Live.'],['Where is it?','Chennai, for the first cohort.'],['When do applications open?','Soon. Leave your email to hear first.']];
+const faqs=[['Who can apply?','Independent singers, songwriters, producers, composers and bands. Any language, any genre.'],['Does it cost anything?','No. The School and its tools are free, and so is applying.'],['What is Isssai School?','Free courses, a learning method and AI practice tools, including a sangati meter that shows where your notes drift.'],['What are Isssai Originals?','Our own shows, from reels to a flagship studio show. They are where artists get heard first.'],['Do you take my songs or royalties?','Never. You keep 100% of your music and your royalties.'],['How does Isssai make money?','A commission on the work we bring you, and brand partners who sponsor our shows. Same terms for every artist.'],['Does Isssai fund artists?','Selected artists can get project support for releases, without giving up ownership.'],['What is the cohort?','Four weeks, in person and residential, with a small group of artists. It ends on stage at Isssai Live.'],['Where is it?','Chennai, for the first cohort.'],['When do applications open?','Soon. Leave your details below to hear first.']];
 document.getElementById('faqs').innerHTML=faqs.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 
 function prog(el){const r=el.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))}
