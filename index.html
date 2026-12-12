@@ -47,6 +47,16 @@ a{color:inherit}
 .tl li b{font-weight:700}
 .tl li span{color:#b7c6cf}
 @media(max-width:900px){.tgrid{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:minmax(0,1fr);gap:4px}}
+.iform{display:grid;gap:14px;text-align:left;max-width:640px}
+.bform{margin:34px auto 0}
+.iform label{display:grid;gap:6px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#b7c6cf}
+.iform input,.iform select,.iform textarea{font:16px Archivo,sans-serif;color:var(--w);background:transparent;border:0;border-bottom:1px solid rgba(245,245,242,.45);padding:10px 0;border-radius:0;text-transform:none;letter-spacing:0;font-weight:400}
+.iform select option{color:#0a0a0b}
+.iform input:focus,.iform select:focus,.iform textarea:focus{outline:none;border-bottom-color:var(--w)}
+.iform .btn{justify-self:start;margin-top:8px}
+.f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.fmsg{font-size:13px;color:#b7c6cf;min-height:20px;margin:0}
+@media(max-width:600px){.f2{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -263,7 +273,11 @@ footer a{text-decoration:none}
   <h2 class="rv">The first cohort.</h2>
   <div class="row">
     <div class="rv"><div class="facts cap"><span>4 weeks</span><span>In person</span><span>Residential</span><span>Chennai</span></div><p style="color:#b7c6cf">Applications open soon. Leave your email to hear first.</p></div>
-    <div class="rv"><form class="notify" id="notify"><label for="em" style="position:absolute;left:-9999px">Email</label><input id="em" type="email" placeholder="Your email" autocomplete="email"><button class="cap" type="submit">Notify me</button></form><div id="msg"></div></div>
+    <div class="rv"><form class="iform" data-kind="Artist interest" novalidate>
+      <div class="f2"><label>Name<input name="name" required autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label></div>
+      <div class="f2"><label>You are a<select name="role"><option>Singer</option><option>Songwriter</option><option>Producer</option><option>Composer</option><option>Band</option><option>Rapper</option><option>Other</option></select></label><label>Language<input name="language" placeholder="Tamil, Hindi..."></label></div>
+      <label>Link to your music<input name="link" type="url" placeholder="Instagram, YouTube or Spotify"></label>
+      <button class="btn solid" type="submit">Register interest</button><p class="fmsg" role="status"></p></form></div>
   </div>
 </div></section>
 </div>
@@ -306,8 +320,7 @@ footer a{text-decoration:none}
   <div class="rv">
     <p style="color:#c9c9c4">Studios, brands, agencies, streaming platforms: meet artists with a proven audience.</p>
     <ul><li><span>Jingles and brand music</span><span>Ads</span></li><li><span>Songs for series and OTT</span><span>Series</span></li><li><span>Film soundtracks</span><span>Film</span></li></ul>
-    <a class="btn" href="https://www.linkedin.com/in/rohit-srinivasan-v/">Work with Isssai</a>
-    <p class="cap" style="margin-top:14px;color:var(--g)">Message us on LinkedIn</p>
+    <a class="btn" href="#bcta">Work with Isssai</a>
   </div>
 </div></section>
 
@@ -320,8 +333,11 @@ footer a{text-decoration:none}
   <span class="cap rv" style="display:block;margin-bottom:30px;color:#7fa3b5">Partner with Isssai</span>
   <h2 class="rv" style="font-size:clamp(42px,7.4vw,130px)">Let's build something people actually want to watch.</h2>
   <p class="rv" style="margin:30px auto 32px">Tell us your brief. We'll come back with a plan.</p>
-  <a class="btn rv" href="https://www.linkedin.com/in/rohit-srinivasan-v/">Partner with Isssai</a>
-  <p class="cap rv" style="margin-top:16px;color:#7fa3b5">Message us on LinkedIn</p>
+  <form class="iform rv bform" data-kind="Brand partnership" novalidate>
+    <div class="f2"><label>Name<input name="name" required autocomplete="name"></label><label>Work email<input name="email" type="email" required autocomplete="email"></label></div>
+    <div class="f2"><label>Company<input name="company" required autocomplete="organization"></label><label>Interested in<select name="interest"><option>Title partner</option><option>Open challenge</option><option>Isssai Live</option><option>Custom music</option><option>Artist collaborations</option><option>Format integrations</option><option>Hiring talent</option><option>Not sure yet</option></select></label></div>
+    <label>Your brief<textarea name="message" rows="3" placeholder="What are you trying to achieve?"></textarea></label>
+    <button class="btn solid" type="submit">Send brief</button><p class="fmsg" role="status"></p></form>
 </div></section>
 </div>
 <footer><div class="wrap">
@@ -414,8 +430,16 @@ tA.onclick=()=>setView(false,true);tB.onclick=()=>setView(true,true);
 const brandIds=['brands','bwhy','offer','terms','talent','bfaq','bcta','btop'];
 function fromHash(){const h=location.hash.slice(1);setView(brandIds.includes(h),false);if(h==='brands')scrollTo(0,0)}
 addEventListener('hashchange',fromHash);fromHash();
-document.getElementById('notify').addEventListener('submit',e=>{e.preventDefault();
-  document.getElementById('msg').textContent='Sign-ups open with the first cohort. Until then, follow @isssaioriginals on Instagram.'});
+const W3F_KEY='ab4e3333-81fa-4abc-811c-4d7dbcd0c981';
+document.querySelectorAll('.iform').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();
+  const m=f.querySelector('.fmsg');const req=[...f.querySelectorAll('[required]')];
+  if(req.some(i=>!i.value.trim())){m.textContent='Please fill in your name, email'+(f.querySelector('[name=company]')?' and company':'')+'.';return}
+  if(!/^\S+@\S+\.\S+$/.test(f.email.value)){m.textContent='Please enter a valid email.';return}
+  const data=Object.fromEntries(new FormData(f));data.access_key=W3F_KEY;data.subject='Isssai: '+f.dataset.kind+' from '+data.name;data.from_name='Isssai website';data.botcheck='';
+  const b=f.querySelector('button');b.disabled=true;m.textContent='Sending...';
+  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json();
+    if(j.success){f.reset();m.textContent=f.dataset.kind==='Artist interest'?'Thank you. You will hear from us when applications open.':'Thank you. We will get back to you shortly.'}else throw 0}
+  catch(err){m.textContent='Something went wrong. Please try again, or DM @isssaioriginals on Instagram.'}finally{b.disabled=false}}));
 }
 </script>
 </body>
